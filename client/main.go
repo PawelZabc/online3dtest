@@ -3,6 +3,7 @@ package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"net"
 	"time"
@@ -24,11 +25,14 @@ type Data struct {
 }
 
 func main() {
-	serverIP := "192.168.0.15" //"127.0.0.1" for local
+	serverIP := flag.String("ip", "127.0.0.1", "Server IP address")
+	// serverIP := "10.230.125.200" //"127.0.0.1" for local or ipconfig to check lan network
+	flag.Parse()
 
+	println(*serverIP)
 	serverAddr := net.UDPAddr{
 		Port: 9000,
-		IP:   net.ParseIP(serverIP),
+		IP:   net.ParseIP(*serverIP),
 	}
 
 	localAddr := net.UDPAddr{
