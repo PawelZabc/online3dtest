@@ -25,7 +25,7 @@ type Data struct {
 }
 
 func main() {
-	serverIP := flag.String("ip", "127.0.0.1", "Server IP address")
+	serverIP := flag.String("ip", "192.168.0.15", "Server IP address")
 	// serverIP := "10.230.125.200" //"127.0.0.1" for local or ipconfig to check lan network
 	flag.Parse()
 
